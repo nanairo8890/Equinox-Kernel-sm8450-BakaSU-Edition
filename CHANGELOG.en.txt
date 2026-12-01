@@ -8,6 +8,38 @@ Problems with this edition: report them to Nanairo8890, not to LF52406 or the Ba
 
 ---
 
+## 2.5.5 (2026-12-01)
+
+BakaSU goes to `44011d7b` and SUSFS to `6205b1e`
+SELinux Hide on by default and ROM ADB-root types hidden from apps
+
+**BakaSU**
+- BakaSU updated from `de80463b` to `44011d7b` (`v4.2.0-rc3`, version 35293)
+  Official manager `BakaSU_v4.2.0-rc3_35293-arm64-v8a-release.apk`, from BakaSU's CI, with the same signature
+- Kernel: SELinux hide falls back to the backup policy lookups when the original symbol metadata is not available
+- Kernel: adds `ksu_advance_original_types` so other kernel modules can keep SELinux hide consistent
+- Manager: updated translations
+
+**SUSFS 6205b1e** (still v2.4.0)
+- `sus_path` fixes its logic for isolated processes
+
+**This edition**
+- SELinux Hide is turned on shortly after boot, without needing a saved configuration; a saved off setting is still honored
+- The ROM's `adbroot` and `adbroot_exec` SELinux types are hidden from app queries; the real policy and ADB root do not change
+- The `/proc/kallsyms` filter also hides the SUSFS init symbols
+
+**What stays the same**
+- NoMount v2.3.1, BBR, DroidSpaces and the installer
+
+**Verified**
+- Not booted on a phone yet
+- KMI against clean Equinox: 0 changed CRCs and 0 removed symbols (only `put_pid_ns` is added)
+- Vendor module CRCs match (337 from `vendor_boot` and 390 from `vendor_dlkm`) for MistOS 5.2 Stable 20261129 and MistOS 5.1 Beta 20261025, and for the 11 latest Keosh builds; AOSPA and PenguinOS are still not compatible
+- The build shows no warnings or errors in the BakaSU, SUSFS and NoMount code
+- The `/proc/kallsyms` filter was checked on the built kernel: no driver or SUSFS symbol left visible reveals root, and NoMount adds no new visible symbol
+
+---
+
 ## 2.5.3 (2026-11-23)
 
 BakaSU goes to `de80463b` and SUSFS to `784ac9e6`

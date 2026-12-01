@@ -13,10 +13,10 @@ Los problemas de esta edición repórtalos a Nanairo, no a LF52406 ni a los desa
 
 ## Qué cambia respecto de Equinox oficial
 
-- **BakaSU** (antes ReSukiSU) v4.2.0-rc3-113 (35284) en lugar de KernelSU-Next, integrado en el
-  kernel con el método de hooks SUSFS Inline de BakaSU. Necesita el manager de BakaSU (35284 o
+- **BakaSU** (antes ReSukiSU) v4.2.0-rc3 `44011d7b` (35293) en lugar de KernelSU-Next, integrado en el
+  kernel con el método de hooks SUSFS Inline de BakaSU. Necesita el manager de BakaSU (35293 o
   más nuevo, con la firma oficial de BakaSU).
-- **SUSFS v2.3.0** desde la rama `gki-android12-5.10` de simonpunk, con el soporte de SUSFS
+- **SUSFS v2.4.0** desde la rama `gki-android12-5.10` de simonpunk, con el soporte de SUSFS
   de BakaSU y todas las funciones activas (sus_path, sus_mount, sus_kstat, sus_map, spoof
   uname, spoof cmdline/bootconfig, open_redirect, log y ocultación de símbolos).
 - **BBR** como control de congestión TCP por defecto (Equinox trae BBR, pero usa CUBIC
@@ -41,7 +41,7 @@ SYSVIPC/POSIX_MQUEUE. Es el mismo kernel que la edición FinaSU 1.8, con BakaSU 
 - [SUSFS](https://gitlab.com/simonpunk/susfs4ksu) de **simonpunk**.
 - [DroidSpaces](https://github.com/ravindu644/Droidspaces-OSS) de **ravindu644**.
 - [NoMount](https://github.com/maxsteeel/nomount) de **maxsteeel**: redirección de rutas en
-  VFS (v2.3.0); incluye el arreglo `7e7342c` de **deref3046**.
+  VFS (v2.3.1); incluye el arreglo `7e7342c` de **deref3046**.
 - [AnyKernel3](https://github.com/osm0sis/AnyKernel3) de **osm0sis**.
 - **[Nanairo8890](https://github.com/nanairo8890)**: integración de BakaSU, SUSFS, BBR y NoMount en Equinox.
 
@@ -51,10 +51,10 @@ SYSVIPC/POSIX_MQUEUE. Es el mismo kernel que la edición FinaSU 1.8, con BakaSU 
 
 Equinox Kernel is **LF52406**'s kernel for mondrian. This build is Equinox 5.10.269 modified
 by Nanairo with LF52406's permission: BakaSU (formerly ReSukiSU, based on KernelSU)
-v4.2.0-rc3-113 (35284) replaces KernelSU-Next and is built in with BakaSU's SUSFS Inline hooks,
-SUSFS v2.3.0 uses BakaSU's SUSFS support, TCP defaults to BBR, and maxsteeel's NoMount v2.3.1
+v4.2.0-rc3 `44011d7b` (35293) replaces KernelSU-Next and is built in with BakaSU's SUSFS Inline hooks,
+SUSFS v2.4.0 uses BakaSU's SUSFS support, TCP defaults to BBR, and maxsteeel's NoMount v2.3.1
 (which includes deref3046's fix 7e7342c) is built in for the NoMount metamodule. It needs the
-BakaSU manager (35284 or newer). Everything else is Equinox as released, DroidSpaces included;
+BakaSU manager (35293 or newer). Everything else is Equinox as released, DroidSpaces included;
 it is the same kernel as the FinaSU edition 1.8, with BakaSU instead of FinaSU. All base kernel
 work is LF52406's; please report issues with this edition to Nanairo, not to LF52406 or the
 BakaSU developers.

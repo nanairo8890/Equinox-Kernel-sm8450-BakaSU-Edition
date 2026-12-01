@@ -8,6 +8,38 @@ Problemas com esta edição: reporte-os ao Nanairo8890, não ao LF52406 nem aos 
 
 ---
 
+## 2.5.5 (2026-12-01)
+
+O BakaSU passa para `44011d7b` e o SUSFS para `6205b1e`
+SELinux Hide ativado por padrão e tipos de ADB root da ROM escondidos dos apps
+
+**BakaSU**
+- O BakaSU passa de `de80463b` para `44011d7b` (`v4.2.0-rc3`, versão 35293)
+  Gerenciador oficial `BakaSU_v4.2.0-rc3_35293-arm64-v8a-release.apk`, do CI do BakaSU, com a mesma assinatura
+- Kernel: o SELinux hide recorre às buscas na política de backup quando não há metadados dos símbolos originais
+- Kernel: adiciona `ksu_advance_original_types` para que outros módulos de kernel mantenham o SELinux hide consistente
+- Gerenciador: traduções atualizadas
+
+**SUSFS 6205b1e** (continua na v2.4.0)
+- O `sus_path` corrige a lógica para processos isolados
+
+**Esta edição**
+- O SELinux Hide é ligado pouco depois do boot, sem precisar de uma configuração salva; se você o salvou desligado, isso é respeitado
+- Os tipos SELinux `adbroot` e `adbroot_exec` da ROM ficam escondidos das consultas dos apps; a política real e o ADB root não mudam
+- O filtro de `/proc/kallsyms` também esconde os símbolos de inicialização do SUSFS
+
+**O que continua igual**
+- NoMount v2.3.1, BBR, DroidSpaces e o instalador
+
+**Verificado**
+- Ainda não foi iniciado em um telefone
+- KMI em relação ao Equinox limpo: 0 CRCs alterados e 0 símbolos removidos (apenas `put_pid_ns` é adicionado)
+- Os CRCs dos módulos do vendor coincidem (337 de `vendor_boot` e 390 de `vendor_dlkm`) com o MistOS 5.2 Stable 20261129 e o MistOS 5.1 Beta 20261025, e com as 11 últimas builds da Keosh; AOSPA e PenguinOS continuam não compatíveis
+- A compilação não mostra avisos nem erros no código do BakaSU, do SUSFS e do NoMount
+- O filtro de `/proc/kallsyms` foi verificado no kernel compilado: nenhum símbolo do driver ou do SUSFS que continua visível revela root, e o NoMount não adiciona símbolos visíveis novos
+
+---
+
 ## 2.5.3 (2026-11-23)
 
 O BakaSU passa para `de80463b` e o SUSFS para `784ac9e6`
