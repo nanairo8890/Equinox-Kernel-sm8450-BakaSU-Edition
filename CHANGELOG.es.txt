@@ -8,6 +8,21 @@ Problemas con esta edición: repórtalos a Nanairo8890, no a LF52406 ni a los de
 
 ---
 
+## 2.5.6 (2026-12-08)
+
+- BakaSU pasa de `44011d7b` a `ed3c9830` (v4.2.0-rc3, versión 35306); usa el manager 35306
+- Kernel: arreglos de compilación del preinit runner, ya no usa `strncpy()`, cambio de nombre interno en la lista negra de módulos
+- Manager y ksud: arreglos del icono de inicio, accesos directos, márgenes de la WebUI, exportación del reporte de errores y el enlace `ksu_susfs`
+- Mismos SUSFS, NoMount v2.3.1, BBR, DroidSpaces e instalador
+
+**Verificado**
+- Todavía no se arrancó en un teléfono
+- CRC de módulos del vendor OK para Lunaris 3.12 (337 de `vendor_boot` y 390 de `vendor_dlkm`)
+- Misma tabla de símbolos exportados que la 2.5.5 (0 cambiados, quitados o agregados), así que la compatibilidad con ROMs es la misma
+- Compilado con AOSP clang r614150
+
+---
+
 ## 2.5.5 (2026-12-01)
 
 BakaSU pasa a `44011d7b` y SUSFS a `6205b1e`
