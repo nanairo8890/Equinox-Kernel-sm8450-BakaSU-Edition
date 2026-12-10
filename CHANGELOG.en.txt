@@ -8,6 +8,21 @@ Problems with this edition: report them to Nanairo8890, not to LF52406 or the Ba
 
 ---
 
+## 2.5.7 (2026-12-10)
+
+- BakaSU updated from `ed3c9830` to `dca70aef` (v4.2.0-rc3, version 35307); use the 35307 manager
+- The kernel part of BakaSU did not change: the new thing is in ksud
+- ksud: busybox `unzip` fallback when flashing AnyKernel3 zips
+- Same SUSFS, NoMount v2.3.1, BBR, DroidSpaces and installer
+
+**Verified**
+- Not booted on a phone yet
+- Vendor module CRCs match for LineageOS 24.0 build 20261206 (337 from `vendor_boot` and 390 from `vendor_dlkm`)
+- Same exported symbol table as 2.5.6 (0 changed, removed or added), so ROM compatibility is the same
+- Built with AOSP clang r614150
+
+---
+
 ## 2.5.6 (2026-12-08)
 
 - BakaSU updated from `44011d7b` to `ed3c9830` (v4.2.0-rc3, version 35306); use the 35306 manager
