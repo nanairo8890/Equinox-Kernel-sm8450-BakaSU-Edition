@@ -8,6 +8,13 @@ Problems with this edition: report them to Nanairo8890, not to LF52406 or the Ba
 
 ---
 
+## 2.5.8 (2026-12-18)
+
+- NoMount updated from v2.3.1 to v2.4.0 (`950d2ca`, driver version 24, count 875); update the NoMount metamodule to v2.4.0 too
+- NoMount v2.4.0: multipage payload batches negotiated with the userspace, `--mod` filter in `rule list`, `module load/unload --all`, faster module walk and rule payloads, sysfs nodes removed at load and restored at unload
+- SUSFS updated to the latest v2.4.0 of `gki-android12-5.10` (`cfa08c38`) from `6205b1e`: the latest core fixes; the edition's `/proc/kallsyms` hiding is kept
+- Same BakaSU `dca70aef` (35307), manager, BBR, DroidSpaces and installer
+
 ## 2.5.7 (2026-12-10)
 
 - BakaSU updated from `ed3c9830` to `dca70aef` (v4.2.0-rc3, version 35307); use the 35307 manager

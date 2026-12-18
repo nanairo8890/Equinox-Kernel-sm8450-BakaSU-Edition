@@ -19,7 +19,7 @@
 > - **[BakaSU](https://github.com/Baka-SU/BakaSU)** (formerly ReSukiSU, a fork of [KernelSU](https://github.com/tiann/KernelSU)) instead of KernelSU-Next, as the `KernelSU/` submodule at `dca70aef` (`v4.2.0-rc3`, version 35307), built into the kernel with BakaSU's SUSFS Inline Hook method. Use the **BakaSU manager** from the release (`BakaSU_v4.2.0-rc3_35284-arm64-v8a-release.apk`, package `com.resukisu.resukisu`, built by BakaSU's CI from the same commit) or a newer one: the kernel trusts the official BakaSU manager signature, which is built into BakaSU. BakaSU uses UAPI 6.
 > - **SUSFS v2.4.0** from [simonpunk's](https://gitlab.com/simonpunk/susfs4ksu) `gki-android12-5.10` branch at `6205b1e`, through BakaSU's SUSFS support.
 > - **BBR** as the default TCP congestion control.
-> - **[NoMount](https://github.com/maxsteeel/nomount) v2.3.1** by maxsteeel built in (`fs/nomount`), which includes deref3046's fix. BakaSU has no built-in NoMount backend, so use it with the **official NoMount metamodule** (v2.3.1), which detects the built-in driver and does not load its own module. Processes that BakaSU/SUSFS umount modules for see the stock filesystem, and NoMount is hidden from `/sys/module` and `/proc/kallsyms`.
+> - **[NoMount](https://github.com/maxsteeel/nomount) v2.4.0** by maxsteeel built in (`fs/nomount`), which includes deref3046's fix. BakaSU has no built-in NoMount backend, so use it with the **official NoMount metamodule** (v2.3.1), which detects the built-in driver and does not load its own module. Processes that BakaSU/SUSFS umount modules for see the stock filesystem, and NoMount is hidden from `/sys/module` and `/proc/kallsyms`.
 > - **Extra `/proc/kallsyms` hiding**: BakaSU exports many driver symbols whose names do not start with the usual KernelSU/SUSFS prefixes, so SUSFS's filter left them visible. The filter now also hides those, each prefix checked against a clean Equinox build and against the vendor modules of MistOS 20261025 and Infinity-X 4.1, so only the root driver's own symbols are hidden.
 >
 > Everything else, DroidSpaces included, is LF52406's work, described below. The official Equinox
@@ -35,12 +35,12 @@
 
 | Component | Current |
 |:--|:--|
-| **Version** | `2.5.7` |
+| **Version** | `2.5.8` |
 | **Linux** | `5.10.269-Nanairo-BakaSU` |
-| **Compatibility** | MistOS and the AOSP ROMs listed in [Other AOSP ROMs](#other-aosp-roms); MistOS 5.2 Stable 20261129 checked by vendor module CRCs; 2.5.7 not booted on a phone yet |
+| **Compatibility** | MistOS and the AOSP ROMs listed in [Other AOSP ROMs](#other-aosp-roms); MistOS 5.2 Stable 20261129 checked by vendor module CRCs; 2.5.8 and 2.5.7 not booted on a phone yet |
 | **BakaSU** | `v4.2.0-rc3` (35307), built in · SUSFS Inline hooks |
-| **SUSFS** | `2.4.0` (`6205b1e`) |
-| **NoMount** | `v2.3.1` built in · with the NoMount metamodule |
+| **SUSFS** | `2.4.0` (`cfa08c38`) |
+| **NoMount** | `v2.4.0` built in · with the NoMount metamodule |
 | **DroidSpaces** | Supported |
 | **TCP** | BBR default · CUBIC available |
 | **Toolchain** | AOSP Clang `23.0.1` (r614150) |
@@ -62,6 +62,13 @@
 ---
 
 ## Latest Changes
+
+### 2.5.8
+
+- NoMount updated from v2.3.1 to v2.4.0 (`950d2ca`, driver version 24, count 875); update the NoMount metamodule to v2.4.0 too
+- SUSFS updated from `6205b1e` to the latest v2.4.0 of `gki-android12-5.10` (`cfa08c38`); the edition's `/proc/kallsyms` hiding is kept
+- Same BakaSU `dca70aef` (35307), manager, BBR, DroidSpaces and installer
+- Not booted on a phone yet
 
 ### 2.5.7
 
