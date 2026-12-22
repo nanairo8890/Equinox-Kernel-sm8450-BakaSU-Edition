@@ -8,6 +8,12 @@ Problemas con esta edición: repórtalos a Nanairo8890, no a LF52406 ni a los de
 
 ---
 
+## 2.5.9 (2026-12-21)
+
+- BakaSU pasa de `dca70aef` (v4.2.0-rc3, 35307) a v1.0.0 (`5a0e8dd`, versión 35341), la primera versión estable de BakaSU; usa el manager 35341
+- Flashea el kernel nuevo junto con el manager nuevo
+- Mismos SUSFS (`cfa08c38`), NoMount v2.4.0, BBR, DroidSpaces e instalador
+
 ## 2.5.8 (2026-12-18)
 
 - NoMount pasa de v2.3.1 a v2.4.0 (`950d2ca`, versión del driver 24, conteo 875); actualiza también el metamódulo de NoMount a v2.4.0

@@ -8,6 +8,12 @@ Problems with this edition: report them to Nanairo8890, not to LF52406 or the Ba
 
 ---
 
+## 2.5.9 (2026-12-21)
+
+- BakaSU updated from `dca70aef` (v4.2.0-rc3, 35307) to v1.0.0 (`5a0e8dd`, version 35341), BakaSU's first release; use the BakaSU 35341 manager
+- Flash the new kernel together with the new manager
+- Same SUSFS (`cfa08c38`), NoMount v2.4.0, BBR, DroidSpaces and installer
+
 ## 2.5.8 (2026-12-18)
 
 - NoMount updated from v2.3.1 to v2.4.0 (`950d2ca`, driver version 24, count 875); update the NoMount metamodule to v2.4.0 too

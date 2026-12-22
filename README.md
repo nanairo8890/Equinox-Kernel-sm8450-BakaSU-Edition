@@ -16,7 +16,7 @@
 > **This repository is the BakaSU edition of Equinox**, made by **Nanairo** with
 > LF52406's permission. It is Equinox 5.10.269 as released, with these changes:
 >
-> - **[BakaSU](https://github.com/Baka-SU/BakaSU)** (formerly ReSukiSU, a fork of [KernelSU](https://github.com/tiann/KernelSU)) instead of KernelSU-Next, as the `KernelSU/` submodule at `dca70aef` (`v4.2.0-rc3`, version 35307), built into the kernel with BakaSU's SUSFS Inline Hook method. Use the **BakaSU manager** from the release (`BakaSU_v4.2.0-rc3_35284-arm64-v8a-release.apk`, package `com.resukisu.resukisu`, built by BakaSU's CI from the same commit) or a newer one: the kernel trusts the official BakaSU manager signature, which is built into BakaSU. BakaSU uses UAPI 6.
+> - **[BakaSU](https://github.com/Baka-SU/BakaSU)** (formerly ReSukiSU, a fork of [KernelSU](https://github.com/tiann/KernelSU)) instead of KernelSU-Next, as the `KernelSU/` submodule at `5a0e8dd` (`v1.0.0`, version 35341), built into the kernel with BakaSU's SUSFS Inline Hook method. Use the **BakaSU manager** from the release (`BakaSU_v1.0.0_35341-arm64-v8a-release.apk`, package `com.resukisu.resukisu`, built by BakaSU's CI from the same commit) or a newer one: the kernel trusts the official BakaSU manager signature, which is built into BakaSU. BakaSU uses UAPI 6.
 > - **SUSFS v2.4.0** from [simonpunk's](https://gitlab.com/simonpunk/susfs4ksu) `gki-android12-5.10` branch at `6205b1e`, through BakaSU's SUSFS support.
 > - **BBR** as the default TCP congestion control.
 > - **[NoMount](https://github.com/maxsteeel/nomount) v2.4.0** by maxsteeel built in (`fs/nomount`), which includes deref3046's fix. BakaSU has no built-in NoMount backend, so use it with the **official NoMount metamodule** (v2.3.1), which detects the built-in driver and does not load its own module. Processes that BakaSU/SUSFS umount modules for see the stock filesystem, and NoMount is hidden from `/sys/module` and `/proc/kallsyms`.
@@ -27,7 +27,7 @@
 > The same kernel with FinaSU instead of BakaSU is the [Equinox FinaSU Edition](https://github.com/nanairo8890/Equinox-Kernel-sm8450-FinaSU-Edition).
 > Report problems with this edition to Nanairo8890, not to LF52406 or the BakaSU developers.
 >
-> Build: `CLANG_DIR=/path/to/clang/bin scripts/equinox/build-bakasu.sh`, then `scripts/equinox/package-bakasu.sh` · Changes: [release notes](scripts/equinox/release-notes/5.10.269-bakasu-2.5.7.md) · Changelog: [English](CHANGELOG.en.txt) · [Español](CHANGELOG.es.txt) · [Português (Brasil)](CHANGELOG.pt-BR.txt) · [Русский](CHANGELOG.ru.txt)
+> Build: `CLANG_DIR=/path/to/clang/bin scripts/equinox/build-bakasu.sh`, then `scripts/equinox/package-bakasu.sh` · Changes: [release notes](scripts/equinox/release-notes/5.10.269-bakasu-2.5.9.md) · Changelog: [English](CHANGELOG.en.txt) · [Español](CHANGELOG.es.txt) · [Português (Brasil)](CHANGELOG.pt-BR.txt) · [Русский](CHANGELOG.ru.txt)
 
 ---
 
@@ -35,10 +35,10 @@
 
 | Component | Current |
 |:--|:--|
-| **Version** | `2.5.8` |
+| **Version** | `2.5.9` |
 | **Linux** | `5.10.269-Nanairo-BakaSU` |
-| **Compatibility** | MistOS and the AOSP ROMs listed in [Other AOSP ROMs](#other-aosp-roms); MistOS 5.2 Stable 20261129 checked by vendor module CRCs; 2.5.8 and 2.5.7 not booted on a phone yet |
-| **BakaSU** | `v4.2.0-rc3` (35307), built in · SUSFS Inline hooks |
+| **Compatibility** | MistOS and the AOSP ROMs listed in [Other AOSP ROMs](#other-aosp-roms); MistOS 5.2 Stable 20261129 checked by vendor module CRCs; 2.5.9, 2.5.8 and 2.5.7 not booted on a phone yet |
+| **BakaSU** | `v1.0.0` (35341), built in · SUSFS Inline hooks |
 | **SUSFS** | `2.4.0` (`cfa08c38`) |
 | **NoMount** | `v2.4.0` built in · with the NoMount metamodule |
 | **DroidSpaces** | Supported |
@@ -62,6 +62,12 @@
 ---
 
 ## Latest Changes
+
+### 2.5.9
+
+- BakaSU updated from `dca70aef` (v4.2.0-rc3, 35307) to v1.0.0 (`5a0e8dd`, version 35341), BakaSU's first release; use the BakaSU 35341 manager
+- Flash the new kernel together with the new manager
+- Same SUSFS (`cfa08c38`), NoMount v2.4.0, BBR, DroidSpaces and installer
 
 ### 2.5.8
 
@@ -122,11 +128,11 @@
 
 Builds are published through **GitHub Releases**, with the SHA256 of each file on the release page.
 
-**Current package:** `Equinox-5.10.269-BakaSU-2.5.7-mondrian.zip`
+**Current package:** `Equinox-5.10.269-BakaSU-2.5.9-mondrian.zip`
 
 Download the release asset and flash the AnyKernel3 ZIP using a compatible recovery or kernel flasher. The ZIP only replaces the kernel `Image`, after checking that the ROM's vendor modules accept it; if you update the ROM, flash it again afterwards. Install the BakaSU manager from the release to manage root, modules and SUSFS, and the NoMount metamodule to mount modules with NoMount.
 
-Not sure whether your ROM is compatible? Flash `Equinox-5.10.269-BakaSU-2.5.7-mondrian-checkonly.zip` first: it runs the same check and flashes nothing.
+Not sure whether your ROM is compatible? Flash `Equinox-5.10.269-BakaSU-2.5.9-mondrian-checkonly.zip` first: it runs the same check and flashes nothing.
 
 > GitHub-generated `Source code` archives are not flashable kernel packages.
 
