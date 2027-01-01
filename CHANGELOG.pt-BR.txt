@@ -8,6 +8,12 @@ Problemas com esta edição: reporte-os ao Nanairo8890, não ao LF52406 nem aos 
 
 ---
 
+## 2.6.0 (2027-01-01)
+
+- NoMount atualizado da v2.4.0 para a v2.4.1 (`76dd549`, versão do driver 24, contagem 900): listagem de pastas refeita e mais rápida, tamanhos atualizados nos arquivos virtuais, e correções para overlay, tmpfs e regras por UID; atualize também o metamódulo do NoMount para a v2.4.1
+- SUSFS atualizado com as últimas correções de `gki-android12-5.10` (`fecbf96`, ainda v2.4.0): apps com permissão de root sempre veem os caminhos ocultos
+- Mesmos BakaSU v1.0.0 (35341), gerenciador, BBR, DroidSpaces e instalador
+
 ## 2.5.9 (2026-12-21)
 
 - BakaSU atualizado de `dca70aef` (v4.2.0-rc3, 35307) para a v1.0.0 (`5a0e8dd`, versão 35341), o primeiro lançamento do BakaSU; use o gerenciador 35341

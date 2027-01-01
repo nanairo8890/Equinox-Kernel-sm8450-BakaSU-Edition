@@ -76,7 +76,7 @@ Kernel: $release
 Device: POCO F5 Pro / Redmi K60 (mondrian)
 Edition: $(git -C "$ROOT" rev-parse --short=12 HEAD)
 BakaSU: $(git -C "$ROOT/KernelSU" describe --tags --always 2>/dev/null) (version $((30700 + $(git -C "$ROOT/KernelSU" rev-list --count HEAD)))), built in
-Build: $(grep -aoE -m1 'Linux version [^%][ -~]*' "$IMAGE" | head -n1 || true)
+Build: $(LC_ALL=C grep -aoE -m1 'Linux version [0-9][ -~]*' "$IMAGE" | head -n1 || true)
 Vendor module check: kmicheck against kmi.symvers ($(grep -c . "$SYMVERS") exports), vermagic "$vermagic"
 Image SHA256: $image_sha
 EOF
