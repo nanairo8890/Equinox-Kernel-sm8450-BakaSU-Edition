@@ -181,13 +181,18 @@ ui_print " "
 
 kmi_check
 
-# a zip whose name contains "checkonly" only reports whether this ROM is compatible
+# The check-only package only reports whether this ROM is compatible. It carries a mark
+# inside, because adb sideload hands every zip over as package.zip; a zip whose name
+# contains "checkonly" works the same way from the installers that keep the name.
+check_only=
 case "$(basename "$ZIPFILE")" in
-    *checkonly*)
-        ui_print " " " Check only (checkonly in the zip name): nothing was flashed."
-        exit 0
-        ;;
+    *checkonly*) check_only=1 ;;
 esac
+[ -f $AKHOME/checkonly ] && check_only=1
+if [ "$check_only" ]; then
+    ui_print " " " Check only: nothing was flashed."
+    exit 0
+fi
 
 ui_print " "
 ui_print " Replacing kernel Image..."
